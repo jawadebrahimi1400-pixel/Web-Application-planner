@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>90-Day Web Dev Planner</title>
+<meta name="claude:search" content="A 90-day web application development study planner. Shows daily topics, tasks, deadlines, milestones and progress, with editing, rescheduling and time tracking.">
+<style>
+:root{color-scheme:light;--bg:#eef2f4;--card:#fff;--ink:#14252f;--mute:#566a75;--line:#d3dde2;--acc:#0b6e74;--on:#fff;--warn:#a8431f;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1a21;--card:#17252e;--ink:#e3edf1;--mute:#93a8b3;--line:#2a3d48;--acc:#55c2c4;--on:#08191c;--warn:#f09a72}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1a21;--card:#17252e;--ink:#e3edf1;--mute:#93a8b3;--line:#2a3d48;--acc:#55c2c4;--on:#08191c;--warn:#f09a72}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:14px}h1{font-size:1.35rem;margin:4px 0}h2{font-size:1.05rem;margin:20px 0 8px}h3{font-size:.95rem;margin:10px 0 2px}
+nav{display:flex;gap:4px;margin:10px 0}nav a{flex:1;text-align:center;padding:8px 2px;border-bottom:3px solid var(--line);color:var(--mute);text-decoration:none}nav a.on{border-color:var(--acc);color:var(--ink);font-weight:600}
+.c{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(15,1fr);gap:3px}.grid button{aspect-ratio:1;padding:0;font-size:0;border-radius:3px;background:var(--line);border:2px solid transparent}
+.grid .part{background:color-mix(in srgb,var(--acc) 45%,var(--line))}.grid .full{background:var(--acc)}.grid .late{border-color:var(--warn)}.grid .now{border-color:var(--ink)}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 10px}
+button{cursor:pointer}button.p{background:var(--acc);color:var(--on);border-color:var(--acc)}textarea{width:100%;min-height:110px}
+label.i{display:flex;gap:8px;padding:5px 0;align-items:flex-start}label.i input{width:18px;height:18px;margin:2px 0;accent-color:var(--acc);flex:none}label.i span{flex:1}
+.m{color:var(--mute);font-size:.87rem}.w{color:var(--warn)}.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.day{display:block;width:100%;text-align:left;margin:5px 0}progress{width:100%;height:8px;accent-color:var(--acc)}
+label.m{display:block}nav{overflow-x:auto}nav a{flex:none;padding:8px}@media(min-width:1100px){nav{position:fixed;left:8px;top:16px;flex-direction:column}}
+</style></head><body><main>
+<h1>90-day web app planner</h1><div id="sum" class="m"></div>
+<nav id="nav"></nav><div id="view"></div></main>
+<script>
+const M=[
+`Web application foundations|How web apps work;Client-server architecture;Frontend vs backend;Request-response lifecycle|Web application architecture map
+HTML document architecture|Semantic HTML;Document metadata;Page landmarks;Accessible structure|Semantic application shell
+Forms and data collection|Input types;Labels and validation;Form submission;Error messages|Accessible registration form
+HTML application screens|Navigation structure;Dashboard layout;Reusable page sections;Tables and cards|Multi-screen HTML prototype
+CSS foundations|Selectors and cascade;Specificity;Units and colors;Typography|Application design foundation
+Box model and layout|Margin and padding;Display;Sizing;Overflow|Consistent page layout
+Flexbox layouts|Main and cross axes;Alignment;Wrapping;Responsive navigation|Responsive navigation and toolbar
+CSS Grid layouts|Grid tracks;Areas;Auto-fit;Minmax|Dashboard grid
+Responsive application design|Mobile-first;Breakpoints;Fluid sizing;Touch targets|Mobile-responsive dashboard
+CSS architecture|Custom properties;Reusable classes;Naming;Component styling|Mini design system
+UI states and interaction styling|Hover and focus;Disabled states;Loading states;Transitions|Styled interactive components
+Git and version control|Repositories;Commits;Branches;Ignore files|Version-controlled application
+GitHub workflow|Remote repositories;Pull requests;Issues;README|GitHub project repository
+JavaScript fundamentals|Variables;Types;Operators;Expressions|JavaScript fundamentals exercises
+Control flow and logic|Conditions;Loops;Boolean logic;Guard clauses|Form validation logic
+Functions and scope|Parameters;Return values;Arrow functions;Scope|Reusable utility functions
+Arrays and objects|CRUD operations;Iteration methods;Destructuring;JSON|Application data model
+DOM and browser events|DOM selection;Event listeners;Event delegation;Form events|Interactive form and list
+Browser storage|Local storage;Session storage;Serialization;Persistence|Persistent notes feature
+JavaScript modules and tooling|ES modules;npm;Vite;Linting and formatting|Configured frontend project
+Asynchronous JavaScript|Call stack;Promises;Async and await;Error handling|Async data-loading exercise
+HTTP and API fundamentals|HTTP methods;Status codes;Headers;JSON;REST|API request reference sheet
+Fetch and API integration|GET and POST;Loading states;Error states;Response parsing|Live API data viewer
+Frontend mini application|Requirements;CRUD interface;Filtering;Persistence|Working task manager MVP
+Frontend checkpoint and refactor|Debugging;Accessibility review;Responsive QA;Code cleanup|Frontend foundation release`,
+`React foundations|Why React;Vite setup;JSX;Component tree|React application skeleton
+Components and props|Functional components;Props;Composition;Reusable UI|Reusable component library
+Rendering data|Lists;Keys;Conditional rendering;Empty states|Dynamic records list
+State and events|useState;Event handlers;Immutable updates;Derived state|Interactive task manager
+Forms in React|Controlled inputs;Validation;Submission;Form feedback|Create and edit form
+Effects and lifecycle|useEffect;Dependencies;Cleanup;Avoiding unnecessary effects|Data-fetching component
+API integration in React|Fetch;Async state;Loading and error UI;Retry patterns|API-powered application screen
+Routing fundamentals|React Router;Layouts;Nested routes;Not-found page|Multi-page application
+Route parameters and navigation|Dynamic routes;URL parameters;Navigation;Query strings|Detail and search pages
+Shared state patterns|Context;Reducer;State boundaries;Custom hooks|Shared application state
+TypeScript foundations|Primitive types;Arrays;Objects;Unions;Type inference|Typed utility module
+TypeScript with React|Props types;Event types;State types;API response types|Typed React components
+Reusable UI and styling|Component variants;Design tokens;Responsive patterns;Accessibility|Reusable UI kit
+Advanced React patterns|Composition;Custom hooks;Refs;Error boundaries|Refactored feature module
+Performance fundamentals|Render profiling;Memoization;Lazy loading;Code splitting|Performance review report
+Frontend testing foundations|Vitest;Test structure;Assertions;Test data|Unit test suite
+Component and interaction testing|React Testing Library;User events;Forms;Accessibility queries|Component interaction tests
+Application state and UX|Optimistic UI;Notifications;Confirmations;Empty and error states|Polished user workflows
+Frontend security basics|XSS awareness;Safe rendering;Dependency hygiene;Secrets in frontend|Frontend security checklist
+Frontend project architecture|Feature folders;Separation of concerns;Naming;Environment config|Maintainable frontend structure
+Frontend project planning|User stories;Acceptance criteria;Wireframes;Component map|Project specification and wireframes
+Frontend project implementation I|App shell;Routing;Authentication screens;Navigation|Frontend project shell
+Frontend project implementation II|Core CRUD screens;Forms;Validation;Filtering|Core frontend workflows
+Frontend project implementation III|API connection;Loading states;Error handling;Responsive QA|Integrated frontend candidate
+Frontend release and review|Automated tests;Accessibility;Bug fixing;Build and deployment|Deployed frontend milestone`,
+`Backend and Node.js foundations|Node runtime;Modules;npm scripts;Environment variables|Node service starter
+Express application structure|Express setup;Routers;Controllers;Middleware|Structured Express server
+REST API design|Resources;HTTP methods;Status codes;Consistent responses|REST endpoint specification
+Validation and error handling|Request validation;Central error handler;Not-found handling;Logging|Validated API endpoints
+Relational database design|Entities;Relationships;Primary and foreign keys;Normalization|Relational schema diagram
+SQL fundamentals|SELECT;INSERT;UPDATE;DELETE;Filtering and sorting|SQL practice scripts
+Joins and database constraints|INNER and LEFT JOIN;Constraints;Indexes;Transactions|Relational query set
+PostgreSQL integration|Connection pooling;Queries;Migrations;Data access layer|Persistent database-backed API
+ORM and data modeling|ORM concepts;Models;Relations;Migrations;Prisma workflow|Typed data access layer
+CRUD API implementation|Create;Read;Update;Delete;Pagination|Complete CRUD API
+Authentication|Password hashing;Registration;Login;Sessions or tokens|Working authentication flow
+Authorization|Roles;Permissions;Ownership;Protected resources|Role-based access control
+Web application security|SQL injection;XSS;CSRF;CORS;Rate limiting;Secure headers|Backend security checklist
+File handling and search|Upload validation;File storage;Search;Pagination and filtering|File and search endpoints
+Backend testing|API tests;Integration tests;Test database;Edge cases|Backend test suite
+Full-stack integration|API client;CORS;Environment config;Error contracts|Connected full-stack application
+Deployment and operations|Production build;Hosting;Managed database;Secrets;Logs|Deployed full-stack staging app
+Final project discovery|Problem statement;Target users;Core features;Scope control|Final project brief
+Final project design|User flows;Wireframes;Database schema;API contract|Technical design package
+Final project setup|Monorepo or split repos;Branch strategy;Issue board;Environment|Project foundation
+Final project backend|Database;CRUD endpoints;Validation;Authentication|Backend project milestone
+Final project frontend|React screens;Routing;Forms;State;Responsive UI|Frontend project milestone
+Final project integration|End-to-end user flows;Permissions;Uploads;Error states|Integrated application candidate
+Final quality assurance|Unit and integration tests;Accessibility;Security review;Bug fixing|QA report and release candidate
+Production release and portfolio|Deployment;Monitoring basics;README;Demo;Architecture explanation|Live full-stack web application`].map(s=>s.split('\n'));
+const MS=[[6,'HTML portfolio structure'],[13,'Responsive portfolio'],[25,'Calculator app'],[29,'Month 1 project: portfolio release'],[30,'Assessment 1'],[33,'To-do app'],[40,'Weather app'],[50,'Dashboard draft'],[59,'Month 2 project: React app release'],[60,'Assessment 2'],[69,'Documented API'],[76,'Full-stack prototype'],[82,'Final: backend'],[85,'Final: integration'],[87,'Final: live deployment'],[90,'Assessment 3 and final demo']];
+function seed(n,line){const [title,s,out]=line.split('|'),subs=s.split(';');return{title,out,goal:'Complete '+subs.length+' scheduled topics and deliver: '+out,t:subs.map(x=>[x,Math.floor(75/subs.length)]),k:['Exercise: '+subs[0]+' practice (30 min)','Homework: '+out+' refinement (15 min)']}}
+const BASE=[];{let i=[0,0,0];for(let n=1;n<=90;n++){const m=Math.floor((n-1)/30);
+if(n%30==0)BASE.push({title:'Month '+n/30+' assessment',out:'Assessment record',goal:'Measure progress for month '+n/30,t:[['Knowledge self-check',40],['Timed practical task',60],['Results and gap list',20]],k:['Record assessment score','Schedule weak areas for review']});
+else if(n%7==0){const w=n/7;BASE.push({title:'Week '+w+' review',out:'Review log',goal:'Revisit days '+(n-6)+'–'+(n-1)+' and close open items',t:[['Review days '+(n-6)+'–'+(n-1),45],['Finish incomplete tasks',30],['Plan next week',15]],k:['Write weekly reflection']})}
+else BASE.push(seed(n,M[m][i[m]++]))}}
+let S={u:0,start:'2026-12-22',d:{},done:{},min:{},run:null},sel=null,edit=false,db=null,uid=null,ready=false,note='Saved in this browser',timer;
+const KEY='planner90';
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const add=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
+const day=n=>({...BASE[n-1],date:add(S.start,n-1),...S.d[n]});
+const all=()=>BASE.map((_,i)=>({n:i+1,...day(i+1)}));
+const items=d=>[...d.t.map(x=>'t:'+x[0]),...d.k.map(x=>'k:'+x)];
+const cnt=d=>items(d).filter(k=>(S.done[d.n]||[]).includes(k)).length;
+const full=d=>cnt(d)==items(d).length&&items(d).length>0;
+const today=()=>iso(new Date());
+const fmt=s=>new Date(s+'T12:00').toLocaleDateString('en',{weekday:'short',month:'short',day:'numeric'});
+const planned=d=>d.t.reduce((a,x)=>a+x[1],0)+(d.k.length?(d.n%30==0||d.n%7==0?0:45):0);
+let writing=Promise.resolve();
+function save(){S.u=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+clearTimeout(timer);timer=setTimeout(push,600);render()}
+function push(){if(!ready)return;const c=JSON.parse(JSON.stringify(S));writing=writing.then(()=>db.doc('data/users/'+uid+'/plan').set({json:JSON.stringify(c)})).then(()=>{note='Saved to your account'}).catch(()=>{note='Account save failed, kept in this browser'}).then(()=>{if(!edit)render()})}
+const btn=d=>`<button class="day" data-open="${d.n}"><b>Day ${d.n}</b> ${esc(d.title)}<br><span class="m ${d.date<today()&&!full(d)?'w':''}">${fmt(d.date)}, ${cnt(d)}/${items(d).length} done</span></button>`;
+function detail(n){const d={n,...day(n)},done=S.done[n]||[],run=S.run&&S.run.n==n;
+const box=(k,label)=>`<label class="i"><input type="checkbox" data-chk="${esc(k)}" data-n="${n}" ${done.includes(k)?'checked':''}><span>${label}</span></label>`;
+if(edit)return`<div class="c"><h3>Edit day ${n}</h3><p>Title<br><input id="eT" value="${esc(d.title)}" style="width:100%"></p><p>Date<br><input type="date" id="eD" value="${d.date}"></p><p>Topics, one per line as name | minutes<textarea id="eS">${esc(d.t.map(x=>x[0]+' | '+x[1]).join('\n'))}</textarea></p><p>Tasks, one per line<textarea id="eK">${esc(d.k.join('\n'))}</textarea></p><div class="row"><button class="p" data-a="saveEdit">Save changes</button><button data-a="cancel">Cancel</button><button data-a="reset">Restore original day</button></div></div>`;
+return`<div class="c"><h3>Day ${n}: ${esc(d.title)}</h3><div class="m">${fmt(d.date)}, planned ${planned(d)} min, logged ${S.min[n]||0} min</div><p>Objective: ${esc(d.goal)}</p><h3>Topics</h3>${d.t.map(x=>box('t:'+x[0],esc(x[0])+` <span class="m">${x[1]} min</span>`)).join('')}<h3>Exercises and homework</h3>${d.k.map(x=>box('k:'+x,esc(x))).join('')}<p>Deliverable: ${esc(d.out)}</p><div class="row"><button class="p" data-a="timer">${run?'Stop and log session':'Start study session'}</button><input type="number" id="mm" placeholder="min" min="1" style="width:80px"><button data-a="log">Log minutes</button></div><div class="row" style="margin-top:8px"><button data-a="edit">Edit or reschedule</button><button data-a="shift">Push this and later days by 1</button></div></div>`}
+function render(){const D=all(),T=today(),tot=D.reduce((a,d)=>a+items(d).length,0),dn=D.reduce((a,d)=>a+cnt(d),0),end=D.map(d=>d.date).sort()[89],left=Math.max(0,Math.round((new Date(end)-new Date(T))/864e5)+1),late=D.filter(d=>d.date<T&&!full(d)),v=(location.hash||'#today').slice(1);
+sum.innerHTML=`${Math.round(dn/tot*100||0)}% complete, ${left} days remaining, ends ${fmt(end)}<progress max="${tot}" value="${dn}"></progress>`;
+nav.innerHTML=['today','plan','projects','stats'].map(x=>`<a href="#${x}" class="${x==v?'on':''}">${x[0].toUpperCase()+x.slice(1)}</a>`).join('');
+let h='';const cur=D.find(d=>d.date>=T)||D[89];
+if(sel)h=`<button data-a="back">Back</button>`+detail(sel);
+else if(v=='plan'){for(let w=0;w<13;w++){const g=D.slice(w*7,w*7+7);h+=`<h2>Week ${w+1}</h2>`+g.map(btn).join('')}}
+else if(v=='projects'){const nx=MS.find(m=>!full(D[m[0]-1]));h='<h2>Milestones by month</h2>'+MS.map(m=>{const d=D[m[0]-1];return`<button class="day" data-open="${m[0]}">${full(d)?'✓ ':''}<b>${esc(m[1])}</b>${m==nx?' (next)':''}<br><span class="m">Month ${Math.ceil(m[0]/30)}, due ${fmt(d.date)}</span></button>`}).join('')}
+else if(v=='stats'){const logged=Object.values(S.min).reduce((a,b)=>a+b,0);h=`<div class="c">${D.filter(full).length} of 90 days complete<br>${dn} of ${tot} items done<br>${(logged/60).toFixed(1)} hours logged<br>${late.length} days overdue</div>`;
+[0,1,2].forEach(m=>{const g=D.slice(m*30,m*30+30),a=g.reduce((s,d)=>s+cnt(d),0),b=g.reduce((s,d)=>s+items(d).length,0);h+=`<p>Month ${m+1}: ${a}/${b}<progress max="${b}" value="${a}"></progress></p>`});
+h+='<h2>Weekly study time (logged / planned min)</h2>';for(let w=0;w<13;w++){const g=D.slice(w*7,w*7+7),a=g.reduce((s,d)=>s+(S.min[d.n]||0),0),b=g.reduce((s,d)=>s+planned(d),0);h+=`<div class="m">Week ${w+1}: ${a} / ${b}<progress max="${b||1}" value="${a}"></progress></div>`}
+h+=`<h2>Program start date</h2><input type="date" id="st" value="${S.start}"><p class="m">Days you rescheduled keep their own dates.</p>`}
+else{const nx=MS.find(m=>!full(D[m[0]-1])),tm=D.find(d=>d.date>cur.date),w=Math.floor((cur.n-1)/7),rv=D.find(d=>d.n>=cur.n&&d.n%7==0);
+h=`<div class="grid">${D.map(d=>`<button data-open="${d.n}" aria-label="Day ${d.n}" title="Day ${d.n}" class="${full(d)?'full':cnt(d)?'part':''} ${d.date<T&&!full(d)?'late':''} ${d.date==T?'now':''}">.</button>`).join('')}</div>
+<h2>${cur.date==T?'Study today':'Next study day'}</h2>${detail(cur.n)}
+<h2>Tomorrow and after</h2>${tm?btn(tm):'<p>No later days.</p>'}
+<h2>Next milestone</h2><p>${nx?esc(nx[1])+', due '+fmt(D[nx[0]-1].date):'All milestones complete'}</p>
+<h2>Review next</h2>${rv?btn(rv):'<p>No reviews left.</p>'}
+<h2>Incomplete and overdue</h2>${late.length?late.map(btn).join(''):'<p class="m">Nothing overdue.</p>'}
+<h2>This week</h2>${D.slice(w*7,w*7+7).map(btn).join('')}`}
+view.innerHTML=h+`<p class="m">${note}</p>`}
+onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+if(b.dataset.open){sel=+b.dataset.open;edit=false;render();scrollTo(0,0);return}
+const n=sel||(all().find(d=>d.date>=today())||{n:90}).n;
+if(a=='back'){sel=null;edit=false;render()}
+if(a=='edit'){sel=n;edit=true;render()}
+if(a=='cancel'){edit=false;render()}
+if(a=='reset'){delete S.d[n];edit=false;save()}
+if(a=='saveEdit'){const lines=id=>document.getElementById(id).value.split('\n').map(x=>x.trim()).filter(Boolean);
+S.d[n]={...S.d[n],title:eT.value||day(n).title,date:eD.value||day(n).date,t:lines('eS').map(l=>{const [x,m]=l.split('|');return[x.trim(),Math.max(0,parseInt(m)||0)]}),k:lines('eK')};edit=false;save()}
+if(a=='shift'){for(let i=n;i<=90;i++)S.d[i]={...S.d[i],date:add(day(i).date,1)};save()}
+if(a=='log'){const m=parseInt(mm.value);if(m>0){S.min[n]=(S.min[n]||0)+m;save()}}
+if(a=='timer'){if(S.run){const r=S.run;S.min[r.n]=(S.min[r.n]||0)+Math.round((Date.now()-r.at)/60000);const same=r.n==n;S.run=same?null:{n,at:Date.now()}}else S.run={n,at:Date.now()};save()}};
+onchange=e=>{const t=e.target;if(t.dataset.chk){const l=new Set(S.done[t.dataset.n]);t.checked?l.add(t.dataset.chk):l.delete(t.dataset.chk);S.done[t.dataset.n]=[...l];save()}if(t.id=='st'&&t.value){S.start=t.value;save()}};
+onhashchange=()=>{sel=null;edit=false;render()};
+render();
+(async()=>{try{const u=await window.claude?.use('user'),d=await window.claude?.use('db');if(!u||!d)return;uid=await u.id();const snap=await d.doc('data/users/'+uid+'/plan').get();
+if(snap.exists){const r=JSON.parse(snap.data().json);if(r.u>S.u)S=r}db=d;ready=true;note='Saved to your account';if(S.u)push();if(!edit)render()}catch(e){note='Account sync unavailable, saved in this browser';if(!edit)render()}})();
+</script><script>
+/* LMS extension: wraps the original planner; roadmap data is never changed */
+const DEF=()=>({log:[],act:[],st:{},pr:{},note:{},as:{},rv:[],sk:{},journal:[],res:[],proj:[],task:[],cfg:{daily:120,weekly:720,focus:25,short:5,long:15,gaps:'1,3,7,14,30'}});
+const X=()=>{const d=DEF();S.x={...d,...S.x,cfg:{...d.cfg,...S.x?.cfg}};return S.x};
+const STAT=['Not Started','In Progress','Completed','Skipped','Needs Review'],LV=['Beginner','Elementary','Intermediate','Advanced','Professional'];
+const SK=['HTML','CSS','JavaScript','Responsive Web Design','Git & GitHub','React','Backend Development','Database','API Development','Deployment'];
+const F={journal:{date:'date',accomplished:'area',difficult:'area',learned:'area',mistakes:'area',questions:'area',tomorrow:'area',reflection:'area'},
+res:{title:'',url:'',category:['Documentation','Article','Book','PDF','Course','Repository','Video','Website'],topic:'',description:'area',rating:['1','2','3','4','5'],status:['To do','In progress','Done']},
+proj:{name:'',description:'area',start:'date',deadline:'date',priority:['Medium','High','Low'],status:['Planned','In Progress','Testing','Completed','On Hold'],objectives:'area',requirements:'area',notes:'area',bugs:'area',github:'',demo:'',checklist:['Not evaluated','Quality checked','Functionality checked','Responsiveness checked','Code organization checked','Deployment checked']},
+task:{title:'',project:'',column:['To Do','In Progress','Review','Done']}};
+let draft={},arm='',q='',wk=null,imp=null;
+const sum_=a=>a.reduce((s,l)=>s+l.m,0),weekStart=()=>add(today(),-((new Date().getDay()+6)%7));
+const status=d=>full(d)?'Completed':X().st[d.n]||(cnt(d)?'In Progress':'Not Started');
+function streak(){const s=[...new Set([...X().log.map(l=>l.d),...X().act.map(a=>a.d)])].sort();let best=0,run=0,p;s.forEach(d=>{run=p&&add(p,1)==d?run+1:1;best=Math.max(best,run);p=d});return{set:new Set(s),best,cur:p>=add(today(),-1)?run:0}}
+const opt=(l,v)=>l.map(o=>`<option ${o==v?'selected':''}>${o}</option>`).join('');
+function field(k,f,t){const v=draft[k]?.[f]??'',a=`data-new="${k}.${f}"`;return`<label class="m">${f}${Array.isArray(t)?`<select ${a}>${opt(t,v)}</select>`:f=='project'?`<select ${a}><option></option>${X().proj.map(p=>`<option value="${p.id}" ${v==p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select>`:t=='area'?`<textarea ${a} style="min-height:50px">${esc(v)}</textarea>`:`<input ${a} type="${t||'text'}" value="${esc(v)}">`}</label> `}
+const form=k=>`<details class="c" ${draft[k]?'open':''}><summary>${draft[k]?.id?'Edit entry':'Add new'}</summary>${Object.entries(F[k]).map(([f,t])=>field(k,f,t)).join('')}<div class="row"><button class="p" data-x="add:${k}">Save</button><button data-x="clr:${k}">Cancel</button></div></details>`;
+const del=(k,id)=>`<button data-x="del:${k}:${id}">${arm==k+id?'Tap again to delete':'Delete'}</button>`;
+const link=u=>/^https?:\/\//.test(u||'')?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`:'';
+const list=(k,extra)=>X()[k].filter(r=>JSON.stringify(r).toLowerCase().includes(q.toLowerCase())).map(r=>`<div class="c">${Object.keys(F[k]).filter(f=>r[f]).map(f=>`<div><span class="m">${f}:</span> ${link(r[f])||esc(r[f])}</div>`).join('')}${extra?extra(r):''}<div class="row"><button data-x="ed:${k}:${r.id}">Edit</button>${del(k,r.id)}</div></div>`).join('')||'<p class="m">Nothing here yet.</p>';
+const search=()=>`<input data-q value="${esc(q)}" placeholder="Search, then press Enter">`;
+function panel(n){const x=X(),d={n,...day(n)},a=x.as[n]||{};return`<div class="c"><div class="row"><label>Status <select data-set="st.${n}">${opt(STAT,status(d))}</select></label><label>Priority <select data-set="pr.${n}">${opt(['Medium','High','Low'],x.pr[n])}</select></label></div><p class="m">Week ${Math.ceil(n/7)}, month ${Math.ceil(n/30)}, ${Math.round(cnt(d)/items(d).length*100||0)}% complete</p><textarea data-set="note.${n}" placeholder="Personal notes">${esc(x.note[n]||'')}</textarea><h3>Daily self-assessment</h3>${['Understood the topics?','Can explain without help?','Can do exercises independently?','Used AI assistance?','Problems encountered','What to review','Confidence (1–5)'].map((l,i)=>`<label class="m">${l}${i==4||i==5?`<input data-as="${n}.${i}" value="${esc(a[i]||'')}">`:`<select data-as="${n}.${i}">${opt(['',...(i==6?[1,2,3,4,5]:['Yes','Partly','No'])],a[i])}</select>`}</label> `).join('')}<div class="row"><button data-x="rev:${n}">Schedule revisions</button></div></div>`}
+const baseDetail=detail;detail=n=>baseDetail(n)+(edit?'':`<div class="c"><b id="clock"></b>${S.run?.n==n?` <button data-x="pause">${S.run.at?'Pause':'Resume'}</button> <button data-x="reset">Reset</button>`:''}</div>`+panel(n));
+const VIEWS={today:'Dashboard',plan:'Roadmap',week:'Weekly',projects:'Projects',skills:'Skills',resources:'Resources',journal:'Journal',review:'Revision',stats:'Analytics',awards:'Achievements',settings:'Settings'};
+const baseRender=render;render=function(){const x=X();baseRender();const v=location.hash.slice(1)||'today',D=all(),T=today(),s=streak(),ws=weekStart(),wm=sum_(x.log.filter(l=>l.d>=ws)),hrs=sum_(x.log)/60;
+nav.innerHTML=Object.entries(VIEWS).map(([k,l])=>`<a href="#${k}" class="${k==v?'on':''}">${l}</a>`).join('');
+if(sel)return;
+if(v=='today'){const c=D.find(d=>d.date>=T)||D[89],pj=x.task,warn=[];
+if(wm<x.cfg.weekly)warn.push(`${x.cfg.weekly-wm} min left to reach this week's target`);
+x.proj.filter(p=>p.deadline&&p.status!='Completed'&&p.deadline<=add(T,7)).forEach(p=>warn.push(`${esc(p.name)} is due ${fmt(p.deadline)}`));
+SK.filter(k=>x.sk[k]?.score<=2).forEach(k=>warn.push(k+' has a low self-score: plan a review'));
+const od=D.filter(d=>d.date<T&&!full(d)&&status(d)!='Skipped').length;if(od)warn.push(od+' overdue days: open one to reschedule');
+view.innerHTML=`<div class="c">Day ${c.n}, week ${Math.ceil(c.n/7)}, month ${Math.ceil(c.n/30)}<br>Today ${sum_(x.log.filter(l=>l.d==T))}/${x.cfg.daily} min, week ${wm}/${x.cfg.weekly} min<br>Streak ${s.cur} days, best ${s.best}. Total ${hrs.toFixed(1)} h<br>Project tasks done ${pj.filter(t=>t.column=='Done').length}/${pj.length}</div>${warn.map(w=>`<div class="c w">${w}</div>`).join('')}`+view.innerHTML+`<h2>Recent activity</h2>${x.act.slice(-5).reverse().map(a=>`<div class="m">${a.d}: ${esc(a.t)}</div>`).join('')}`}
+if(v=='week'){const w=wk??Math.floor(((D.find(d=>d.date>=T)||D[89]).n-1)/7),g=D.slice(w*7,w*7+7);view.innerHTML=`<select data-wk>${D.filter((d,i)=>i%7==0).map((d,i)=>`<option value="${i}" ${i==w?'selected':''}>Week ${i+1}</option>`).join('')}</select><div class="c">Planned ${g.reduce((a,d)=>a+planned(d),0)} min, actual ${g.reduce((a,d)=>a+(S.min[d.n]||0),0)} min<br>Completed days ${g.filter(full).length}/${g.length}<br>Needs review: ${g.filter(d=>status(d)=='Needs Review'||x.as[d.n]?.[6]<=2).map(d=>esc(d.title)).join(', ')||'none'}<br>Problems: ${g.map(d=>esc(x.as[d.n]?.[4]||'')).filter(Boolean).join('; ')||'none'}</div>`+g.map(btn).join('')}
+if(v=='projects'){view.innerHTML=`<h2>My projects</h2>${form('proj')}${list('proj',p=>{const t=x.task.filter(t=>t.project==p.id),n=t.filter(t=>t.column=='Done').length;return`<progress max="${t.length||1}" value="${n}"></progress>`})}<h2>Kanban</h2>${form('task')}<div style="display:flex;gap:8px;overflow-x:auto">${F.task.column.map(c=>`<div style="flex:1;min-width:150px"><h3>${c}</h3>${x.task.filter(t=>t.column==c).map(t=>`<div class="c">${esc(t.title)}<br><select data-move="${t.id}">${opt(F.task.column,c)}</select>${del('task',t.id)}</div>`).join('')}</div>`).join('')}</div>`+view.innerHTML}
+if(v=='skills')view.innerHTML=SK.map(k=>{const r=x.sk[k]||{};return`<div class="c"><b>${k}</b><div class="row"><select data-sk="${k}.level" aria-label="Level">${opt(LV,r.level)}</select><label>Score <select data-sk="${k}.score">${opt(['',1,2,3,4,5],r.score)}</select></label><label>Confidence <select data-sk="${k}.conf">${opt(['',1,2,3,4,5],r.conf)}</select></label></div><input data-sk="${k}.notes" value="${esc(r.notes||'')}" placeholder="Notes, related tasks and projects" style="width:100%"><div class="m">${(r.hist||[]).slice(-4).join(' → ')}</div></div>`}).join('')+'<p class="m">Self-ratings track your view, not verified competence.</p>';
+if(v=='journal'||v=='resources'){const k=v=='journal'?v:'res';view.innerHTML=search()+form(k)+list(k)}
+if(v=='review'){view.innerHTML=[...x.rv].sort((a,b)=>a.due.localeCompare(b.due)).map(r=>`<label class="i c"><input type="checkbox" data-rv="${r.id}" ${r.done?'checked':''}><span>Day ${r.n}: ${esc(day(r.n).title)}<br><span class="m ${!r.done&&r.due<T?'w':''}">${r.done?'Done':r.due<T?'Overdue':'Due'} ${fmt(r.due)}</span></span></label>`).join('')||'<p>Complete a day, then tap Schedule revisions on it.</p>'}
+if(v=='stats'){const by={};x.log.forEach(l=>by[l.d]=(by[l.d]||0)+l.m);view.innerHTML+=`<h2>Activity, last 90 days</h2><div class="grid">${Array.from({length:90},(_,i)=>{const d=add(T,i-89);return`<button title="${d}: ${by[d]||0} min" aria-label="${d}" class="${s.set.has(d)?'full':''}">.</button>`}).join('')}</div><p>Active days ${s.set.size}, average ${Math.round(sum_(x.log)/(s.set.size||1))} min. Revisions done ${x.rv.filter(r=>r.done).length}/${x.rv.length}.</p><h2>Session history</h2>${x.log.slice(-10).reverse().map(l=>`<div class="m">${l.d}, day ${l.n}: ${l.m} min</div>`).join('')}<div class="row"><button data-x="csv">Export CSV report</button></div>`}
+if(v=='awards'){const fd=D.filter(full).length;view.innerHTML=[['First study session',x.log.length],['First completed day',fd],...[7,14,30].map(n=>[n+'-day streak',s.best>=n]),['50 days completed',fd>=50],['First completed project',x.proj.some(p=>p.status=='Completed')],['First published project',x.proj.some(p=>p.demo)],['50 focused hours',hrs>=50],['100 focused hours',hrs>=100],['90-day completion',fd==90]].map(([n,ok])=>`<div class="c">${ok?'✓ Unlocked':'Locked'}: ${n}</div>`).join('')}
+if(v=='settings')view.innerHTML=Object.entries(x.cfg).map(([k,c])=>`<p>${{daily:'Daily target (min)',weekly:'Weekly target (min)',focus:'Focus length',short:'Short break',long:'Long break',gaps:'Revision gaps (days)'}[k]} <input data-cfg="${k}" value="${esc(c)}"></p>`).join('')+`<p>Start date <input type="date" id="st" value="${S.start}"></p><h2>Backup</h2><div class="row"><button data-x="json">Export backup</button><label>Restore <input type="file" data-imp accept=".json"></label>${imp?'<button class="p" data-x="restore">Replace my data with this file</button>':''}<button data-x="wipe">${arm=='wipe'?'Tap again to erase everything':'Clear all data'}</button></div><textarea id="dump" hidden></textarea><p class="m">Last saved ${S.u?new Date(S.u).toLocaleString():'never'}. ${note}</p>`};
+const addLog=(n,m)=>{if(m>0){X().log.push({d:today(),n,m});S.min[n]=(S.min[n]||0)+m}};
+const elapsed=()=>S.run?(S.run.acc||0)+(S.run.at?Date.now()-S.run.at:0):0;
+function stop(){const r=S.run;addLog(r.n,Math.min(Math.round(elapsed()/6e4),X().cfg.focus));S.run=null}
+async function out(name,data){try{const d=await window.claude?.use('downloads');if(!d)throw 0;await d.save({filename:name,data})}catch(e){const t=document.querySelector('#dump')||view.appendChild(document.createElement('textarea'));t.hidden=false;t.value=data}}
+const baseClick=onclick;onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=X(),a=b.dataset.a,[c,k,id]=(b.dataset.x||'').split(':');
+if(a=='timer'){const n=sel||(all().find(d=>d.date>=today())||{n:90}).n,same=S.run?.n==n;if(S.run)stop();if(!same){S.run={n,at:Date.now()};delete S.brk}return save()}
+if(a=='log'){addLog(sel||(all().find(d=>d.date>=today())||{n:90}).n,Math.min(1440,parseInt(mm.value)||0));return save()}
+if(!c)return baseClick(e);
+if(c=='pause'){if(S.run.at){S.run.acc=elapsed();S.run.at=0}else S.run.at=Date.now()}
+if(c=='reset')S.run=null;
+if(c=='add'){const r={...draft[k]};Object.entries(F[k]).forEach(([f,t])=>{if(Array.isArray(t))r[f]||=t[0]});if(!Object.keys(F[k]).some(f=>!Array.isArray(F[k][f])&&r[f]))return;r.id||=Date.now().toString(36);const i=x[k].findIndex(o=>o.id==r.id);i<0?x[k].push(r):x[k][i]=r;delete draft[k]}
+if(c=='clr'){delete draft[k];return render()}
+if(c=='ed'){draft[k]={...x[k].find(o=>o.id==id)};return render()}
+if(c=='del'){if(arm!=k+id){arm=k+id;return render()}x[k]=x[k].filter(o=>o.id!=id);arm=''}
+if(c=='rev'){const n=+k;if(!full({n,...day(n)}))return alertMsg(b,'Complete all tasks first');if(x.rv.some(r=>r.n==n))return alertMsg(b,'Already scheduled');String(x.cfg.gaps).split(',').map(Number).filter(g=>g>0).forEach(g=>x.rv.push({id:n+'-'+g,n,due:add(today(),g),done:false}))}
+if(c=='json')return out('planner-backup.json',JSON.stringify(S));
+if(c=='csv')return out('planner-report.csv','day,date,title,status,done,total,minutes\n'+all().map(d=>[d.n,d.date,'"'+d.title.replace(/"/g,'""').replace(/^[=+@-]/,"'$&")+'"',status(d),cnt(d),items(d).length,S.min[d.n]||0].join()).join('\n'));
+if(c=='restore'){try{localStorage.setItem(KEY+'-before-restore',JSON.stringify(S))}catch(e){}S=imp;imp=null}
+if(c=='wipe'){if(arm!='wipe'){arm='wipe';return render()}arm='';S={u:0,start:today(),d:{},done:{},min:{},run:null}}
+save()};
+const alertMsg=(b,t)=>{b.textContent=t};
+const baseChange=onchange;onchange=e=>{const t=e.target,x=X(),d=t.dataset;
+if(d.set){const [k,n]=d.set.split('.');if(k=='st'&&t.value=='Completed'&&!full({n:+n,...day(+n)})){render();return}x[k][n]=t.value}
+else if(d.as){const [n,i]=d.as.split('.');(x.as[n]||={})[i]=t.value}
+else if(d.sk){const [k,f]=d.sk.split('.'),r=x.sk[k]||={};r[f]=t.value;if(f!='notes')(r.hist||=[]).push(today()+' '+f+' '+t.value)}
+else if(d.cfg)x.cfg[d.cfg]=d.cfg=='gaps'?t.value:Math.max(1,parseInt(t.value)||1);
+else if(d.rv)x.rv.find(r=>r.id==d.rv).done=t.checked;
+else if(d.move)x.task.find(o=>o.id==d.move).column=t.value;
+else if(d.wk!==undefined){wk=+t.value;return render()}
+else if(d.q!==undefined){q=t.value;return render()}
+else if(d.imp!==undefined){t.files[0]?.text().then(s=>{const o=JSON.parse(s);if(!o||typeof o.start!='string'||!/^\d{4}-\d\d-\d\d$/.test(o.start)||[o.d,o.done,o.min].some(v=>!v||typeof v!='object'))throw 0;imp=o;render()}).catch(()=>alertMsg(t.parentNode,'Invalid backup file, nothing changed'));return}
+else if(d.new)return;
+else{if(d.chk&&t.checked)x.act.push({d:today(),t:'Day '+d.n+': '+d.chk.slice(2)});return baseChange(e)}
+save()};
+oninput=e=>{const n=e.target.dataset.new;if(n){const [k,f]=n.split('.');(draft[k]||={})[f]=e.target.value}};
+setInterval(()=>{const c=document.querySelector('#clock'),x=X();if(S.run?.at&&elapsed()>=x.cfg.focus*6e4){stop();const n=x.log.length%4==0?x.cfg.long:x.cfg.short;S.brk=Date.now()+n*6e4;save();return}
+if(c){const left=S.run?x.cfg.focus*6e4-elapsed():(S.brk||0)-Date.now();c.textContent=left>0?(S.run?'Focus ':'Break ')+Math.floor(left/6e4)+':'+String(Math.floor(left/1e3)%60).padStart(2,'0'):''}},1000);
+render();
+</script>
+<script>
+/* Planner 2.0 enhancements: assessment, calendar, project evidence and analytics. */
+(function(){
+  const oldRender=render;
+  const esc2=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+  const ensure=()=>{S.assessments ||= []; S.evidence ||= []; S.focusNotes ||= [];};
+  const card=(s)=>`<section class="c">${s}</section>`;
+  const field=(label,key,type='text',placeholder='')=>`<label class="m">${label}<input data-v2="${key}" type="${type}" placeholder="${placeholder}" style="display:block;width:100%;margin-top:4px"></label>`;
+  const btn2=(label,action)=>`<button class="p" data-v2-action="${action}">${label}</button>`;
+  function renderCalendar(){
+    const D=all(),todayISO=today();
+    return `<h2>90-day study calendar</h2><p class="m">Dates follow the program start date and any rescheduling already saved in your planner.</p>`+
+      D.map(d=>`<button class="day" data-open="${d.n}"><b>${fmt(d.date)} · Day ${d.n}</b> — ${esc2(d.title)}<br><span class="m">${cnt(d)}/${items(d).length} tasks · ${S.min[d.n]||0} minutes logged ${d.date===todayISO?' · TODAY':''}</span></button>`).join('');
+  }
+  function renderAssessments(){
+    ensure();
+    const rows=S.assessments.slice().reverse().map(a=>card(`<b>${esc2(a.name)}</b><div class="m">${esc2(a.date)} · ${esc2(a.type)} · Score ${a.score}/100</div><p>${esc2(a.evidence)}</p><p><b>Weak areas:</b> ${esc2(a.gaps||'Not specified')}</p>`)).join('');
+    return `<h2>Skill Assessment Center</h2><p class="m">Use practical evidence, not confidence alone. Score each assessment against a working result.</p>`+
+      card(`<h3>Record an assessment</h3>${field('Assessment name','assessment-name','text','e.g. DOM and Events practical')}${field('Date','assessment-date','date')}`+
+      `<label class="m">Assessment type<select data-v2="assessment-type" style="display:block;width:100%;margin-top:4px"><option>Weekly practical</option><option>Monthly assessment</option><option>Project review</option><option>Debugging challenge</option></select></label>`+
+      `${field('Score (0–100)','assessment-score','number','0 to 100')}${field('Evidence / what you built','assessment-evidence','text','Repository, demo, test result…')}${field('Weak areas / next actions','assessment-gaps','text','Topics to revisit')}${btn2('Save assessment','assessment-save')}`)+
+      `<h3>Assessment history</h3>${rows||'<p class="m">No assessments recorded yet.</p>'}`;
+  }
+  function renderQuality(){
+    ensure();
+    const rows=S.evidence.map((p,i)=>card(`<b>${esc2(p.name)}</b><p class="m">Repository: ${esc2(p.repo||'Not added')}<br>Live demo: ${esc2(p.demo||'Not added')}<br>Tests: ${esc2(p.tests||'Not recorded')}</p><p>${esc2(p.notes||'')}</p><button data-v2-action="evidence-delete" data-v2-index="${i}">Delete record</button>`)).join('');
+    return `<h2>Project Quality Center</h2><p class="m">Track evidence that a project is usable, tested and ready to show employers. Add only real URLs and completed work.</p>`+
+      card(`<h3>Project evidence</h3>${field('Project name','evidence-name')}${field('GitHub repository URL','evidence-repo','url','https://github.com/...')}${field('Live demo URL','evidence-demo','url','https://...')}${field('Testing evidence','evidence-tests','text','Test cases passed, manual checks…')}${field('Notes / remaining issues','evidence-notes')}${btn2('Save project evidence','evidence-save')}`)+
+      `<h3>Tracked projects</h3>${rows||'<p class="m">No project evidence added yet.</p>'}`;
+  }
+  function renderProductivity(){
+    const logs=(S.log||[]),mins=logs.reduce((a,l)=>a+(+l.m||0),0),days=new Set(logs.map(l=>l.d)).size;
+    const recent=logs.slice(-14),avg=days?Math.round(mins/days):0;
+    const bars=recent.map(l=>`<div class="m">${esc2(l.d)} · Day ${l.n}: ${l.m} min</div>`).join('');
+    return `<h2>Productivity Analytics</h2>`+
+      card(`<div class="row"><div><b>${(mins/60).toFixed(1)} h</b><div class="m">Total logged</div></div><div><b>${days}</b><div class="m">Study days</div></div><div><b>${avg} min</b><div class="m">Average per active day</div></div></div>`)+
+      `<h3>Recent study sessions</h3>${bars||'<p class="m">No study sessions logged yet.</p>'}`+
+      `<h3>Interpretation</h3><p class="m">Logged time measures time recorded, not learning quality. Compare it with completed tasks and practical assessment evidence before judging progress.</p>`;
+  }
+  render=function(){
+    oldRender();
+    const v=(location.hash||'#today').slice(1);
+    const tabs=[['calendar','Calendar'],['assessment','Assessments'],['quality','Project Quality'],['productivity','Productivity']];
+    tabs.forEach(([k,label])=>{if(!nav.querySelector(`a[href="#${k}"]`)){const a=document.createElement('a');a.href='#'+k;a.textContent=label;a.className=k===v?'on':'';nav.appendChild(a)}});
+    if(sel)return;
+    if(v==='calendar')view.innerHTML=renderCalendar();
+    if(v==='assessment')view.innerHTML=renderAssessments();
+    if(v==='quality')view.innerHTML=renderQuality();
+    if(v==='productivity')view.innerHTML=renderProductivity();
+  };
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-v2-action]'); if(!b)return;
+    ensure(); const action=b.dataset.v2Action, val=k=>document.querySelector(`[data-v2="${k}"]`)?.value?.trim()||'';
+    if(action==='assessment-save'){
+      const score=Number(val('assessment-score'));
+      if(!val('assessment-name')||!Number.isFinite(score)||score<0||score>100){alert('Enter an assessment name and a score from 0 to 100.');return;}
+      S.assessments.push({name:val('assessment-name'),date:val('assessment-date')||today(),type:val('assessment-type'),score,evidence:val('assessment-evidence'),gaps:val('assessment-gaps')});
+    }else if(action==='evidence-save'){
+      if(!val('evidence-name')){alert('Enter a project name.');return;}
+      S.evidence.push({name:val('evidence-name'),repo:val('evidence-repo'),demo:val('evidence-demo'),tests:val('evidence-tests'),notes:val('evidence-notes')});
+    }else if(action==='evidence-delete'){
+      const i=Number(b.dataset.v2Index); if(Number.isInteger(i))S.evidence.splice(i,1);
+    }
+    save();
+  });
+})();
+</script>
+
+
+
+<style>
+#roadmapLaunch{position:fixed;right:14px;bottom:14px;z-index:9998;border:0;border-radius:999px;padding:12px 16px;background:#0b6e74;color:white;font-weight:700;box-shadow:0 4px 18px #0003;cursor:pointer}
+#roadmapOverlay{display:none;position:fixed;inset:0;z-index:9999;background:var(--bg,#eef2f4);color:var(--ink,#14252f);overflow:auto;padding:18px}
+#roadmapOverlay.open{display:block}
+#roadmapApp{max-width:900px;margin:auto}
+#roadmapApp .rh{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#roadmapApp .rbtn{border:1px solid var(--line,#ccd);border-radius:9px;padding:9px 13px;background:var(--card,#fff);color:inherit;cursor:pointer}
+#roadmapApp .rprogress{height:10px;width:100%;accent-color:var(--acc,#0b6e74)}
+#roadmapApp .rsection{background:var(--card,#fff);border:1px solid var(--line,#d3dde2);border-radius:12px;margin:12px 0;padding:13px}
+#roadmapApp .rsection summary{cursor:pointer;font-weight:700}
+#roadmapApp .rgroup{margin:12px 0 0 8px;padding:8px;border-left:3px solid var(--acc,#0b6e74)}
+#roadmapApp .rtopic{display:flex;gap:9px;align-items:flex-start;margin:7px 0}
+#roadmapApp .rtopic input{margin-top:4px}
+#roadmapApp .rmuted{color:var(--mute,#566a75);font-size:.9em}
+#roadmapApp input[type=search]{width:100%;padding:11px;border:1px solid var(--line,#ccd);border-radius:9px;background:var(--card,#fff);color:inherit;margin:14px 0}
+</style>
+<button id="roadmapLaunch" type="button">Full Roadmap ↗</button>
+<section id="roadmapOverlay" aria-label="Complete Web Application Development Roadmap">
+ <div id="roadmapApp">
+  <div class="rh"><div><h1>Complete Web Application Development Roadmap</h1><p class="rmuted">Independent curriculum reference · 15 sections · Topic checklist</p></div><button class="rbtn" id="roadmapClose" type="button">← Back to Planner</button></div>
+  <div class="rsection"><div class="rh"><strong id="roadmapProgressText">0 / 0 topics completed · 0%</strong><button class="rbtn" id="roadmapReset" type="button">Reset checklist</button></div><progress class="rprogress" id="roadmapProgress" max="1" value="0"></progress><p class="rmuted">Mark each topic complete after studying it and demonstrating it in practice. Progress is saved separately from the 90-day daily plan in this browser.</p></div>
+  <input id="roadmapSearch" type="search" placeholder="Search sections, groups, or topics…">
+  <div id="roadmapSections"></div>
+  <p class="rmuted">This is the complete reference roadmap. The 90-day planner is a separate daily schedule; advanced topics may extend beyond the 90-day period.</p>
+ </div>
+</section>
+<script>
+(function(){
+ const sections = [
+ ["Foundations",[["Web Concepts",["Internet architecture","Client and server","HTTP and HTTPS","URLs and DNS","Browsers and rendering","Web standards"]],["Development Workflow",["Code editors","Terminal basics","File systems","Package managers","Documentation","Debugging habits"]]]],
+ ["HTML",[["Document Structure",["Doctype declaration","Head metadata","Page titles","Body content","Comments","Character encoding"]],["Semantic Elements",["Headings","Paragraphs","Lists","Links","Images","Tables"]],["Forms",["Input types","Labels","Validation","Default controls","Text areas","Submission behavior"]],["Accessibility",["Semantic markup","Alternative text","Keyboard navigation","Focus order","Accessible names","ARIA fundamentals"]]]],
+ ["CSS",[["Styling Foundations",["Selectors","Cascade","Inheritance","Specificity","Units","Colors"]],["Layout",["Box model","Normal flow","Flexbox","Grid","Positioning","Overflow"]],["Responsive Design",["Viewport settings","Media queries","Fluid sizing","Breakpoints","Responsive images","Mobile-first design"]],["Visual Design",["Typography","Spacing systems","Color systems","Design tokens","Component states","Motion preferences"]]]],
+ ["JavaScript",[["Language Basics",["Variables","Data types","Operators","Conditionals","Loops","Functions"]],["Data Structures",["Arrays","Objects","Destructuring","Iteration methods","Maps and sets","Error handling"]],["Browser APIs",["DOM selection","Event handling","Form interaction","Fetch","Storage APIs","URL APIs"]],["Asynchronous JavaScript",["Promises","Async functions","Await","Event loop","Concurrent requests","Cancellation"]]]],
+ ["TypeScript",[["Type Fundamentals",["Type annotations","Type inference","Arrays and tuples","Object types","Union types","Type narrowing"]],["Advanced Types",["Interfaces","Generics","Utility types","Conditional types","Discriminated unions","Declaration files"]]]],
+ ["Frontend Architecture",[["Application Structure",["Modules","Component boundaries","Shared utilities","Feature organization","Configuration","Environment variables"]],["Framework Concepts",["Component rendering","Properties","State","Lifecycle","Routing","Server rendering"]],["State Management",["Local state","Shared state","Derived state","Context patterns","Data synchronization","Data persistence"]]]],
+ ["User Experience",[["Interaction Design",["Navigation patterns","Feedback states","Loading states","Empty states","Error states","Confirmation flows"]],["Accessibility Practice",["WCAG principles","Semantic controls","Screen reader testing","Color contrast","Reduced motion","Automated accessibility checks"]],["Internationalization",["Locale selection","Translation resources","Date formatting","Number formatting","Text direction","Pluralization"]]]],
+ ["Backend Development",[["Server Fundamentals",["Request handling","Routing","Middleware","Validation","Error responses","Logging"]],["API Design",["REST conventions","Resource modeling","Status codes","Pagination","Filtering","API versioning"]],["Application Logic",["Service layers","Business rules","Dependency management","Background jobs","Configuration management","Input sanitization"]]]],
+ ["Data Storage",[["Database Concepts",["Relational models","Tables and keys","Constraints","Normalization","Transactions","Indexes"]],["SQL",["Queries","Joins","Aggregations","Subqueries","Schema changes","Query plans"]],["Data Access",["Database drivers","Object-relational mapping","Migrations","Connection pooling","Seed data","Caching"]]]],
+ ["Authentication",[["Identity Basics",["Users and accounts","Password storage","Sessions","Cookies","Tokens","Multi-factor authentication"]],["Authorization",["Roles","Permissions","Resource ownership","Access checks","Policy enforcement","Audit trails"]]]],
+ ["Web Security",[["Threat Awareness",["Security boundaries","Trust assumptions","Attack surfaces","Dependency risks","Secure defaults","Threat modeling"]],["Defensive Practices",["Cross-site scripting prevention","Cross-site request forgery protection","Injection prevention","Content security policy","Transport security","Secret management"]]]],
+ ["Testing",[["Testing Foundations",["Test planning","Test fixtures","Assertions","Test isolation","Mocking","Continuous integration"]],["Test Levels",["Unit tests","Component tests","Integration tests","End-to-end tests","Contract tests","Accessibility tests"]],["Quality Checks",["Linting","Formatting","Type checking","Coverage analysis","Browser compatibility","Regression testing"]]]],
+ ["Performance",[["Frontend Performance",["Core Web Vitals","Bundle analysis","Code splitting","Image optimization","Font loading","Caching strategies"]],["Backend Performance",["Request profiling","Database optimization","Query efficiency","Connection limits","Asynchronous processing","Load testing"]]]],
+ ["Deployment",[["Delivery Pipeline",["Version control","Build automation","Continuous integration","Artifact management","Release strategies","Rollback planning"]],["Hosting Environments",["Domain configuration","TLS certificates","Environment configuration","Container basics","Deployment platforms","Infrastructure monitoring"]],["Observability",["Structured logs","Metrics","Distributed tracing","Error reporting","Alerting","Incident response"]]]],
+ ["Advanced Web Applications",[["Application Resilience",["Rate limiting","Retry policies","Circuit breakers","Graceful degradation","Backup strategies","Disaster recovery"]],["Modern Capabilities",["WebSockets","Progressive web apps","Service workers","Offline support","Real-time updates","Edge rendering"]]]]
+ ];
+ const root=document.getElementById('roadmapOverlay'), list=document.getElementById('roadmapSections');
+ const storageKey='web_application_complete_roadmap_v1';
+ let progress={}; try{progress=JSON.parse(localStorage.getItem(storageKey)||'{}')||{}}catch(e){}
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const allTopics=sections.flatMap((s,si)=>s[1].flatMap((g,gi)=>g[1].map((t,ti)=>({key:si+'-'+gi+'-'+ti,topic:t,section:s[0],group:g[0]}))));
+ function draw(){
+   const q=document.getElementById('roadmapSearch').value.trim().toLowerCase();
+   let done=0; allTopics.forEach(x=>{if(progress[x.key])done++});
+   document.getElementById('roadmapProgressText').textContent=done+' / '+allTopics.length+' topics completed · '+Math.round(done/allTopics.length*100)+'%';
+   const bar=document.getElementById('roadmapProgress');bar.max=allTopics.length;bar.value=done;
+   list.innerHTML=sections.map((s,si)=>{
+     const matching=s[1].map((g,gi)=>{
+       const topics=g[1].map((t,ti)=>({t,key:si+'-'+gi+'-'+ti})).filter(x=>!q||(s[0]+' '+g[0]+' '+x.t).toLowerCase().includes(q));
+       if(!topics.length)return '';
+       const gd=topics.filter(x=>progress[x.key]).length;
+       return '<div class="rgroup"><h3>'+esc(g[0])+'</h3><div class="rmuted">'+gd+'/'+topics.length+' shown topics completed</div>'+topics.map(x=>'<label class="rtopic"><input type="checkbox" data-roadmap-key="'+x.key+'" '+(progress[x.key]?'checked':'')+'><span>'+esc(x.t)+'</span></label>').join('')+'</div>';
+     }).join('');
+     if(!matching)return '';
+     const total=s[1].reduce((n,g)=>n+g[1].length,0), sd=s[1].reduce((n,g,gi)=>n+g[1].filter((t,ti)=>progress[si+'-'+gi+'-'+ti]).length,0);
+     return '<details class="rsection" '+(q?'open':'')+'><summary>'+String(si+1)+'. '+esc(s[0])+' <span class="rmuted"> · '+sd+'/'+total+' complete</span></summary>'+matching+'</details>';
+   }).join('')||'<p>No matching topics.</p>';
+ }
+ document.getElementById('roadmapLaunch').addEventListener('click',()=>{root.classList.add('open');draw();document.getElementById('roadmapSearch').focus()});
+ document.getElementById('roadmapClose').addEventListener('click',()=>root.classList.remove('open'));
+ document.getElementById('roadmapSearch').addEventListener('input',draw);
+ list.addEventListener('change',e=>{if(e.target.matches('[data-roadmap-key]')){progress[e.target.dataset.roadmapKey]=e.target.checked;localStorage.setItem(storageKey,JSON.stringify(progress));draw()}});
+ document.getElementById('roadmapReset').addEventListener('click',()=>{if(confirm('Reset all roadmap checklist progress?')){progress={};localStorage.removeItem(storageKey);draw()}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')root.classList.remove('open')});
+ draw();
+})();
+</script>
+
+
+<!-- Personalized Learning Hub: independent layer, preserves the original planner data -->
+<style>
+#learningHubLaunch{position:fixed;right:14px;bottom:68px;z-index:9998;border:0;border-radius:999px;padding:12px 16px;background:#173b5e;color:#fff;font-weight:700;box-shadow:0 4px 18px #0003;cursor:pointer}
+#learningHub{display:none;position:fixed;inset:0;z-index:10000;overflow:auto;background:var(--bg,#eef2f4);color:var(--ink,#14252f);padding:16px;font:15px/1.5 system-ui,sans-serif}
+#learningHub.open{display:block}#lhApp{max-width:1040px;margin:auto}#lhApp *{box-sizing:border-box}#lhApp h1{font-size:1.45rem;margin:3px 0}#lhApp h2{font-size:1.08rem;margin:18px 0 8px}#lhApp h3{font-size:.96rem;margin:8px 0}#lhApp p{margin:6px 0}#lhApp .lh-muted{color:var(--mute,#566a75);font-size:.88rem}#lhApp .lh-card{background:var(--card,#fff);border:1px solid var(--line,#d3dde2);border-radius:12px;padding:13px;margin:10px 0}#lhApp .lh-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#lhApp .lh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:9px}#lhApp button,#lhApp input,#lhApp select,#lhApp textarea{font:inherit;color:inherit;background:var(--card,#fff);border:1px solid var(--line,#d3dde2);border-radius:8px;padding:8px}#lhApp button{cursor:pointer}#lhApp .lh-primary{background:var(--acc,#0b6e74);color:var(--on,#fff);border-color:var(--acc,#0b6e74)}#lhApp .lh-nav{display:flex;gap:6px;overflow:auto;padding:10px 0;position:sticky;top:-16px;background:var(--bg,#eef2f4);z-index:2}#lhApp .lh-nav button{white-space:nowrap}#lhApp .lh-nav button.active{background:var(--acc,#0b6e74);color:var(--on,#fff)}#lhApp label{display:block;margin:8px 0}#lhApp label input,#lhApp label select,#lhApp label textarea{display:block;width:100%;margin-top:4px}#lhApp .lh-check{display:flex;gap:8px;align-items:center}#lhApp .lh-check input{width:auto}#lhApp progress{width:100%;height:10px;accent-color:var(--acc,#0b6e74)}#lhApp .lh-stat{font-size:1.55rem;font-weight:750}#lhApp .lh-tag{display:inline-block;border:1px solid var(--line,#d3dde2);border-radius:20px;padding:2px 8px;font-size:.78rem;margin:2px}#lhApp .lh-done{opacity:.65;text-decoration:line-through}#lhApp .lh-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}#lhApp .lh-list{padding-left:20px}#lhApp .lh-alert{border-left:4px solid #c77b27;padding:8px 10px;background:color-mix(in srgb,#c77b27 10%,var(--card,#fff));border-radius:6px;margin:8px 0}#lhApp .lh-good{border-left-color:#269b65}#lhApp .lh-small{font-size:.82rem}#lhApp .lh-day{border:1px solid var(--line,#d3dde2);border-radius:8px;padding:8px;margin:5px 0}@media(max-width:520px){#learningHub{padding:10px}#lhApp .lh-nav{top:-10px}}
+</style>
+<button id="learningHubLaunch" type="button">Personalize ↗</button>
+<section id="learningHub" aria-label="Personalized Web Development Learning Hub">
+ <div id="lhApp">
+  <div class="lh-row" style="justify-content:space-between"><div><h1>Personalized Learning Hub</h1><div class="lh-muted">A flexible learning management layer · your existing 90-day planner stays intact</div></div><button id="lhClose">← Back to Planner</button></div>
+  <div class="lh-nav" id="lhNav"></div><div id="lhContent"></div>
+ </div>
+</section>
+<script>
+(function(){
+ const root=document.getElementById('learningHub'),content=document.getElementById('lhContent'),nav=document.getElementById('lhNav');
+ const KEY='webdev_personalized_learning_hub_v1';
+ const modules=[
+  {id:'foundations',name:'Web Foundations',track:['frontend','backend','fullstack'],hours:8,pre:[],topics:['Internet and client-server model','HTTP, HTTPS, URLs and DNS','Browser and request-response lifecycle','Terminal, editor and debugging workflow']},
+  {id:'html',name:'HTML and Accessibility',track:['frontend','fullstack'],hours:12,pre:['foundations'],topics:['Document structure and metadata','Semantic HTML and page landmarks','Forms, labels and validation','Keyboard access and accessible names']},
+  {id:'css',name:'CSS and Responsive UI',track:['frontend','fullstack'],hours:20,pre:['html'],topics:['Selectors, cascade and box model','Flexbox and CSS Grid','Responsive and mobile-first design','Typography, tokens and UI states']},
+  {id:'js',name:'JavaScript',track:['frontend','backend','fullstack'],hours:32,pre:['foundations'],topics:['Variables, types and control flow','Functions, arrays and objects','DOM, events and browser APIs','Promises, async/await and fetch']},
+  {id:'git',name:'Git and Collaboration',track:['frontend','backend','fullstack'],hours:8,pre:['foundations'],topics:['Git commits and branches','GitHub repositories and README','Issues, pull requests and collaboration']},
+  {id:'ts',name:'TypeScript',track:['frontend','backend','fullstack'],hours:16,pre:['js'],topics:['Type inference and annotations','Interfaces, unions and narrowing','Generics and utility types']},
+  {id:'react',name:'React and Frontend Architecture',track:['frontend','fullstack'],hours:30,pre:['js','html','css'],topics:['Components, props and state','Forms, effects and custom hooks','Routing and shared state','Frontend testing and performance']},
+  {id:'node',name:'Node.js and API Development',track:['backend','fullstack'],hours:28,pre:['js','git'],topics:['Node runtime and Express','REST API design and middleware','Validation, errors and logging','API testing and integration']},
+  {id:'db',name:'SQL and Database',track:['backend','fullstack'],hours:20,pre:['node'],topics:['Relational modeling and constraints','SQL queries and joins','PostgreSQL, migrations and indexes']},
+  {id:'auth',name:'Authentication and Security',track:['backend','fullstack'],hours:16,pre:['node','db'],topics:['Password hashing and sessions/tokens','Authorization and resource ownership','XSS, CSRF, injection and secure configuration']},
+  {id:'deploy',name:'Testing, Deployment and Operations',track:['frontend','backend','fullstack'],hours:20,pre:['git'],topics:['Unit, integration and end-to-end tests','Builds, environment variables and hosting','Logs, monitoring and rollback basics']},
+  {id:'capstone',name:'Portfolio Capstone',track:['frontend','backend','fullstack'],hours:30,pre:['react','node','db','auth','deploy'],topics:['Define user problem and acceptance criteria','Build and test a complete application','Deploy, document and publish evidence']}
+ ];
+ const defaults=()=>({profile:{name:'',level:'beginner',goal:'fullstack',hours:2,days:5,start:new Date().toISOString().slice(0,10)},skills:{},assessed:{},completed:{},tasks:{},sessions:[],reviews:[],projects:[],resources:[],notes:[],created:new Date().toISOString()});
+ let state;try{state=Object.assign(defaults(),JSON.parse(localStorage.getItem(KEY)||'{}'));state.profile={...defaults().profile,...(state.profile||{})}}catch(e){state=defaults()}
+ let page='overview',timer=null,timerStart=0,timerElapsed=0;
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const save=()=>{localStorage.setItem(KEY,JSON.stringify(state));render()};
+ const active=()=>modules.filter(m=>m.track.includes(state.profile.goal));
+ const score=id=>Number(state.skills[id]||0);
+ const complete=id=>!!state.completed[id];
+ const eligible=m=>m.pre.every(p=>complete(p)||!active().some(x=>x.id===p));
+ const moduleHours=m=>{const base=m.hours,sc=score(m.id);if(!state.assessed[m.id])return base;return Math.max(1,Math.round(base*({0:1,1:1,2:.9,3:.7,4:.5,5:.3}[sc]??1)))};
+ const hoursTotal=()=>active().filter(m=>!complete(m.id)).reduce((n,m)=>n+moduleHours(m),0);
+ const estimate=()=>Math.ceil(hoursTotal()/(Math.max(1,Number(state.profile.hours)||2)*Math.max(1,Number(state.profile.days)||5)));
+ const safeURL=u=>{try{const x=new URL(u);return ['http:','https:'].includes(x.protocol)?x.href:''}catch(e){return ''}};
+ const pct=()=>{const a=active();return a.length?Math.round(a.filter(m=>complete(m.id)).length/a.length*100):0};
+ const navItems=[['overview','Overview'],['setup','My Profile'],['assessment','Skill Assessment'],['path','My Learning Path'],['projects','Projects'],['review','Revision'],['resources','Resources'],['calendar','Weekly Plan'],['backup','Backup & Settings']];
+ function render(){
+  nav.innerHTML=navItems.map(([id,label])=>`<button class="${page===id?'active':''}" data-lh-page="${id}">${label}</button>`).join('');
+  const p=state.profile,a=active(),done=a.filter(m=>complete(m.id)).length;
+  if(page==='overview')content.innerHTML=`<div class="lh-card"><div class="lh-row" style="justify-content:space-between"><div><h2>Welcome${p.name?', '+esc(p.name):''}</h2><p class="lh-muted">Your plan adapts to your selected goal, available time and recorded progress.</p></div><span class="lh-tag">${p.goal.toUpperCase()} TRACK</span></div><div class="lh-grid"><div><div class="lh-stat">${pct()}%</div><div class="lh-muted">Pathway completion</div></div><div><div class="lh-stat">${done}/${a.length}</div><div class="lh-muted">Modules completed</div></div><div><div class="lh-stat">${state.sessions.reduce((n,s)=>n+s.minutes,0)/60|0}h</div><div class="lh-muted">Recorded study time</div></div><div><div class="lh-stat">${estimate()}</div><div class="lh-muted">Estimated study weeks</div></div></div><progress max="100" value="${pct()}"></progress></div>
+   ${!p.name?'<div class="lh-alert">Start with My Profile and Skill Assessment. The system needs your level, goal and available time to personalize your pathway.</div>':''}
+   <div class="lh-columns"><div class="lh-card"><h2>Next recommended action</h2>${nextAction()}</div><div class="lh-card"><h2>Study rhythm</h2><p>${p.hours} hour(s) per study day · ${p.days} days per week</p><p class="lh-muted">Estimated remaining workload: ${hoursTotal()} hours. Approximate duration: ${estimate()} weeks, based on your time availability.</p><button data-lh-page="calendar">View weekly plan</button></div></div>
+   <div class="lh-card"><h2>Learning health</h2>${healthReport()}</div>`;
+  if(page==='setup')content.innerHTML=`<div class="lh-card"><h2>Personal learning profile</h2><p class="lh-muted">These settings determine the recommended modules and estimated pace. You can change them at any time.</p><label>Name or nickname<input data-lh="name" value="${esc(p.name)}" placeholder="Optional"></label><div class="lh-grid"><label>Current level<select data-lh="level">${opts([['beginner','Beginner — new to web development'],['intermediate','Intermediate — know some fundamentals'],['advanced','Advanced — have built web projects']],p.level)}</select></label><label>Primary goal<select data-lh="goal">${opts([['frontend','Frontend Developer'],['backend','Backend Developer'],['fullstack','Full-Stack Developer']],p.goal)}</select></label><label>Daily study time (hours)<select data-lh="hours">${opts([['1','1 hour'],['1.5','1.5 hours'],['2','2 hours'],['3','3 hours'],['4','4 hours'],['5','5 hours']],String(p.hours))}</select></label><label>Study days per week<select data-lh="days">${opts([['3','3 days'],['4','4 days'],['5','5 days'],['6','6 days'],['7','7 days']],String(p.days))}</select></label><label>Preferred start date<input type="date" data-lh="start" value="${esc(p.start)}"></label></div><div class="lh-row"><button class="lh-primary" data-lh-action="save-profile">Save profile and recalculate pathway</button></div></div><div class="lh-alert">Changing your goal changes the recommended pathway, but does not delete the independent 90-day schedule or the Full Roadmap checklist.</div>`;
+  if(page==='assessment')content.innerHTML=`<div class="lh-card"><h2>Skill assessment</h2><p class="lh-muted">Rate your current ability honestly. 0 = no experience; 1 = beginner; 2 = basic; 3 = intermediate; 4 = strong; 5 = can build independently. This is self-assessment, not a certification.</p><div class="lh-grid">${[['foundations','Web foundations'],['html','HTML'],['css','CSS'],['js','JavaScript'],['git','Git and GitHub'],['ts','TypeScript'],['react','React'],['node','Node.js and APIs'],['db','SQL and databases'],['auth','Authentication and security'],['deploy','Testing and deployment']].map(([id,n])=>`<label>${n}<select data-lh-skill="${id}">${opts([[0,'0 — No experience'],[1,'1 — Beginner'],[2,'2 — Basic'],[3,'3 — Intermediate'],[4,'4 — Strong'],[5,'5 — Independent']],String(score(id)))}</select></label>`).join('')}</div><div class="lh-row"><button class="lh-primary" data-lh-action="apply-assessment">Apply assessment to my pathway</button></div></div><div class="lh-card"><h2>How recommendations work</h2><p>Modules rated 0–2 remain priorities. Modules rated 3–5 can be marked as already familiar, but only mark them complete if you can demonstrate the skill through a practical task or project.</p></div>`;
+  if(page==='path')content.innerHTML=`<div class="lh-card"><h2>Your ${p.goal} pathway</h2><p class="lh-muted">Recommended sequence with prerequisite checks. Select a module to record completion only after practical demonstration.</p><progress max="100" value="${pct()}"></progress><p>${done} of ${a.length} modules complete · ${hoursTotal()} estimated hours · ${estimate()} weeks at your current pace.</p></div>${a.map((m,i)=>`<div class="lh-card"><div class="lh-row" style="justify-content:space-between"><strong>${i+1}. ${m.name}</strong><span class="lh-tag">${moduleHours(m)}h remaining estimate</span></div><p class="lh-muted">Prerequisites: ${m.pre.length?m.pre.map(id=>modules.find(x=>x.id===id)?.name||id).join(', '):'None'}</p><p>${m.topics.map(t=>`<span class="lh-tag">${esc(t)}</span>`).join(' ')}</p>${!eligible(m)&&!complete(m.id)?'<div class="lh-alert">Prerequisite not completed. You may study this module, but complete the prerequisite first for a stronger foundation.</div>':''}<label class="lh-check"><input type="checkbox" data-lh-complete="${m.id}" ${complete(m.id)?'checked':''}> Mark module complete after practical demonstration</label><div class="lh-muted">Self-assessment: ${state.assessed[m.id]?score(m.id)+'/5':'Not assessed'} ${state.assessed[m.id]&&score(m.id)<=2?'· Extra practice recommended':''}</div></div>`).join('')}`;
+  if(page==='projects')content.innerHTML=`<div class="lh-card"><h2>Project portfolio</h2><p class="lh-muted">Track practical evidence, not just study time. Add repository and live demo links when available.</p><div class="lh-grid"><label>Project name<input id="lhProjName" placeholder="e.g. Responsive task manager"></label><label>Stage<select id="lhProjStage"><option>Planned</option><option>In progress</option><option>Review</option><option>Completed</option></select></label><label>GitHub repository URL<input id="lhProjRepo" placeholder="https://github.com/..."></label><label>Live demo URL<input id="lhProjDemo" placeholder="https://..."></label></div><label>What did you build / what remains?<textarea id="lhProjNotes" rows="3"></textarea></label><button class="lh-primary" data-lh-action="add-project">Add project</button></div>${state.projects.map((x,i)=>`<div class="lh-card"><div class="lh-row" style="justify-content:space-between"><strong>${esc(x.name)}</strong><span class="lh-tag">${esc(x.stage)}</span></div><p>${esc(x.notes)}</p><p class="lh-small">${safeURL(x.repo)?`<a href="${esc(safeURL(x.repo))}" target="_blank" rel="noopener noreferrer">GitHub repository</a>`:''} ${safeURL(x.demo)?` · <a href="${esc(safeURL(x.demo))}" target="_blank" rel="noopener noreferrer">Live demo</a>`:''}</p><button data-lh-delete-project="${i}">Delete</button></div>`).join('')||'<p class="lh-muted">No projects added yet.</p>'}`;
+  if(page==='review')content.innerHTML=`<div class="lh-card"><h2>Spaced revision</h2><p class="lh-muted">Add a topic after learning it. Suggested review intervals: 1, 3, 7, 14 and 30 days. Mark each review after active recall or a practical exercise.</p><label>Topic to review<input id="lhReviewTopic" placeholder="e.g. JavaScript array methods"></label><button class="lh-primary" data-lh-action="add-review">Schedule review set</button></div>${state.reviews.sort((a,b)=>a.due.localeCompare(b.due)).map((r,i)=>`<div class="lh-day"><label class="lh-check"><input type="checkbox" data-lh-review="${i}" ${r.done?'checked':''}><span class="${r.done?'lh-done':''}">${esc(r.topic)} — ${r.done?'Completed':'Due '+r.due}</span></label><span class="lh-muted">Review ${r.step}/5</span></div>`).join('')||'<p class="lh-muted">No reviews scheduled.</p>'}`;
+  if(page==='resources')content.innerHTML=`<div class="lh-card"><h2>Learning resources and notes</h2><p class="lh-muted">Save official documentation, articles, exercises or personal notes. The planner manages links; it does not generate lessons.</p><label>Title<input id="lhResTitle" placeholder="Resource title"></label><label>URL<input id="lhResUrl" placeholder="https://developer.mozilla.org/..."></label><label>Type<select id="lhResType"><option>Documentation</option><option>Article</option><option>Exercise</option><option>Book</option><option>Other</option></select></label><button class="lh-primary" data-lh-action="add-resource">Save resource</button></div>${state.resources.map((r,i)=>`<div class="lh-card"><strong>${esc(r.title)}</strong> <span class="lh-tag">${esc(r.type)}</span><p>${safeURL(r.url)?`<a href="${esc(safeURL(r.url))}" target="_blank" rel="noopener noreferrer">Open resource</a>`:'Invalid or unsupported URL'}</p><button data-lh-delete-resource="${i}">Delete</button></div>`).join('')||'<p class="lh-muted">No resources saved.</p>'}<div class="lh-card"><h3>Personal notes</h3><textarea id="lhNotes" rows="5" placeholder="Record questions, blockers and insights…">${esc(state.notes.join('\n\n'))}</textarea><button data-lh-action="save-notes">Save notes</button></div>`;
+  if(page==='calendar')content.innerHTML=`<div class="lh-card"><h2>Weekly study plan</h2><p class="lh-muted">A flexible time template based on your profile. It is a planning suggestion, not a fixed deadline.</p><div class="lh-grid">${['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'].map((d,i)=>`<div class="lh-day"><strong>${d}</strong><p>${i<p.days?'Study day':'Rest / optional review'}</p><span class="lh-tag">${i<p.days?p.hours+' hour(s)':'Flexible'}</span></div>`).join('')}</div></div><div class="lh-card"><h2>Focus session</h2><p class="lh-muted">Use the timer to track a focused study block. Your session is recorded when you stop it.</p><div class="lh-stat" id="lhTimer">${formatTime(timerElapsed)}</div><div class="lh-row"><button class="lh-primary" data-lh-action="timer-start">Start</button><button data-lh-action="timer-stop">Stop and save</button><button data-lh-action="timer-reset">Reset</button></div><p class="lh-muted">Recorded sessions: ${state.sessions.length} · Total: ${state.sessions.reduce((n,s)=>n+s.minutes,0)} minutes</p></div><div class="lh-card"><h2>Session history</h2>${state.sessions.slice(-12).reverse().map(s=>`<div class="lh-day">${esc(s.date)} · ${s.minutes} minutes · ${esc(s.note||'Focused study')}</div>`).join('')||'No sessions recorded yet.'}</div>`;
+  if(page==='backup')content.innerHTML=`<div class="lh-card"><h2>Data management</h2><p>Your profile, assessments, project evidence, notes and revision schedule are stored locally in this browser.</p><div class="lh-row"><button class="lh-primary" data-lh-action="export">Export personal data (JSON)</button><label class="lh-small">Restore backup<input type="file" id="lhImport" accept=".json,application/json"></label></div><button data-lh-action="reset">Reset Personalized Learning Hub</button></div><div class="lh-alert">Privacy note: local browser storage is not cloud sync. Export a backup regularly, especially before clearing browser data or changing devices.</div><div class="lh-card"><h2>Planning rules</h2><ul class="lh-list"><li>Completing a module requires practical evidence, not merely reading.</li><li>Prerequisites are recommendations; the system warns rather than permanently locks advanced topics.</li><li>Estimated duration is recalculated from selected track, available study time and self-assessed skill levels. Higher ratings reduce estimated practice hours but never auto-complete a module.</li><li>The original 90-day plan and Full Roadmap checklist remain separate.</li></ul></div>`;
+ }
+ function opts(items,value){return items.map(([v,l])=>`<option value="${esc(v)}" ${String(value)===String(v)?'selected':''}>${esc(l)}</option>`).join('')}
+ function nextAction(){const pending=active().filter(x=>!complete(x.id));const ready=pending.filter(x=>x.pre.every(id=>complete(id)||!active().some(y=>y.id===id)));const m=ready.sort((a,b)=>{const av=state.assessed[a.id]?score(a.id):3,bv=state.assessed[b.id]?score(b.id):3;return av-bv})[0]||pending[0];if(!m)return '<div class="lh-good">All modules in this pathway are marked complete. Review your projects and publish a capstone.</div>';const missing=m.pre.filter(id=>!complete(id)&&active().some(x=>x.id===id));return `<strong>${esc(m.name)}</strong><p class="lh-muted">${moduleHours(m)} estimated hours · ${m.topics.length} topic groups</p>${missing.length?`<p class="lh-alert">First complete: ${missing.map(id=>modules.find(x=>x.id===id).name).join(', ')}</p>`:'<p>Recommended next module in your selected pathway.</p>'}<button class="lh-primary" data-lh-page="path">Open learning path</button>`}
+ function healthReport(){const weak=active().filter(m=>score(m.id)>0&&score(m.id)<=2);const missing=active().filter(m=>score(m.id)===0&&!complete(m.id));return `<p>${weak.length?`<strong>${weak.length}</strong> module(s) have a low self-rating and should receive extra practice.`:'No low-rated modules recorded.'}</p><p>${missing.length} module(s) have not yet been assessed.</p><p class="lh-muted">Tip: update your assessment after completing a project or practical challenge.</p>`}
+ function formatTime(s){return String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+ function tick(){if(!timer)return;timerElapsed=Math.floor((Date.now()-timerStart)/1000);const el=document.getElementById('lhTimer');if(el)el.textContent=formatTime(timerElapsed)}
+ document.getElementById('learningHubLaunch').addEventListener('click',()=>{root.classList.add('open');render()});document.getElementById('lhClose').addEventListener('click',()=>root.classList.remove('open'));document.addEventListener('keydown',e=>{if(e.key==='Escape')root.classList.remove('open')});
+ nav.addEventListener('click',e=>{const b=e.target.closest('[data-lh-page]');if(b){page=b.dataset.lhPage;render()}});content.addEventListener('click',e=>{const pageBtn=e.target.closest('[data-lh-page]');if(pageBtn){page=pageBtn.dataset.lhPage;render();return}const b=e.target.closest('[data-lh-action]');if(!b)return;const val=id=>document.getElementById(id)?.value?.trim()||'';const act=b.dataset.lhAction;
+  if(act==='save-profile'){['name','level','goal','hours','days','start'].forEach(k=>{const el=content.querySelector(`[data-lh="${k}"]`);if(el)state.profile[k]=el.value});save()}
+  if(act==='apply-assessment'){content.querySelectorAll('[data-lh-skill]').forEach(el=>{state.skills[el.dataset.lhSkill]=Number(el.value);state.assessed[el.dataset.lhSkill]=true});save()}
+  if(act==='add-project'){if(!val('lhProjName'))return alert('Enter a project name.');state.projects.push({name:val('lhProjName'),stage:val('lhProjStage'),repo:val('lhProjRepo'),demo:val('lhProjDemo'),notes:val('lhProjNotes'),date:new Date().toISOString().slice(0,10)});save()}
+  if(act==='add-review'){if(!val('lhReviewTopic'))return alert('Enter a topic.');[1,3,7,14,30].forEach((d,i)=>{const due=new Date();due.setDate(due.getDate()+d);state.reviews.push({topic:val('lhReviewTopic'),step:i+1,due:due.toISOString().slice(0,10),done:false})});save()}
+  if(act==='add-resource'){if(!val('lhResTitle')||!val('lhResUrl'))return alert('Enter a title and URL.');state.resources.push({title:val('lhResTitle'),url:val('lhResUrl'),type:val('lhResType')});save()}
+  if(act==='save-notes'){state.notes=val('lhNotes').split(/\n\s*\n/).filter(Boolean);save()}
+  if(act==='timer-start'){if(!timer){timer=true;timerStart=Date.now()-timerElapsed*1000;window.__lhTimer=setInterval(tick,1000);tick()}}
+  if(act==='timer-stop'){if(timer){tick();timer=false;clearInterval(window.__lhTimer);const minutes=Math.max(1,Math.round(timerElapsed/60));state.sessions.push({date:new Date().toISOString().slice(0,10),minutes,note:'Focused study'});timerElapsed=0;save()}}
+  if(act==='timer-reset'){timer=false;clearInterval(window.__lhTimer);timerElapsed=0;render()}
+  if(act==='export'){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='webdev-learning-hub-backup.json';a.click();URL.revokeObjectURL(url)}
+  if(act==='reset'&&confirm('Reset all Personalized Learning Hub data? This does not reset the original planner or Full Roadmap.')){state=defaults();localStorage.removeItem(KEY);save()}
+ });
+ content.addEventListener('change',e=>{const t=e.target;if(t.dataset.lhComplete){state.completed[t.dataset.lhComplete]=t.checked;save()}if(t.dataset.lhReview!==undefined){const r=state.reviews[Number(t.dataset.lhReview)];if(r){r.done=t.checked;save()}}if(t.id==='lhImport'&&t.files[0]){const file=t.files[0],reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!d||typeof d!=='object'||!d.profile||!d.completed)throw 0;state=Object.assign(defaults(),d);save();alert('Backup restored.')}catch(err){alert('Invalid backup. No changes were made.')}};reader.readAsText(file)}});
+ document.addEventListener('click',e=>{const d=e.target.closest('[data-lh-delete-project],[data-lh-delete-resource]');if(!d)return;if(d.dataset.lhDeleteProject!==undefined)state.projects.splice(Number(d.dataset.lhDeleteProject),1);if(d.dataset.lhDeleteResource!==undefined)state.resources.splice(Number(d.dataset.lhDeleteResource),1);save()});
+ content.addEventListener('input',e=>{if(e.target.id==='lhTimer')tick()});
+ render();
+})();
+</script>
+
+</body>
+</html>
